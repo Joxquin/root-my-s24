@@ -458,6 +458,20 @@ class RootViewModel(app: Application) : AndroidViewModel(app) {
             engine = Engine.POSIX_CPUTIMERS_98260,
             samtimerMode = "fake",
         ),
+        // SM-S921B 欧版 S24（e1s，EZL1 2026-12-07 内核）：重编但沿用 EZK1 的符号/结构偏移。
+        // 复用 targets/S921BXXSJEZK1 的 464600 B 载荷（S921BXXSKEZL1 目录），
+        // 真机 umhpipe 实测 KERNELSU_LIVE；EZL1 不再丢弃 UMH exec。
+        S921BEZL1(
+            "cve-2026-43499",
+            "One UI 9.0",
+            "SM-S921B 欧版 S24 (EUX)",
+            "EZL1",
+            Region.EUROPE,
+            "ksud-32525",
+            tested = false,
+            engine = Engine.POSIX_CPUTIMERS_98260,
+            samtimerMode = "umhpipe",
+        ),
 
         S928BEZJ1(
             "cve-2026-43499",

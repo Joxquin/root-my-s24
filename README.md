@@ -133,6 +133,7 @@
 | 机型 | 固件/内核 | 载荷模式 | 备注 |
 |---|---|---|---|
 | SM-S921B 欧版 S24 (EUX) | S921BXXSJEZK1 · 6.1.162（无构建号后缀，Nov 10） | fake | PR #75 真机验证 `fake` 可 KSU_LOADED |
+| SM-S921B 欧版 S24 (EUX) | S921BXXSKEZL1 · 6.1.162（无构建号后缀，Dec 7） | umhpipe | 沿用 EZK1 的 464600 B 载荷，真机验证 `KERNELSU_LIVE`（`docs/port-98260-S921BXXSKEZL1.md`） |
 | SM-S921E 国际版 S24 | S921EXXS3DZK1 · 6.1.162-34343818（Nov 18） | fake | issue #66；常量与 EZK1 相同 |
 | SM-S926B 欧版 S24+ | S926BXXSJEZK1 · 6.1.162（Nov 10） | fake | issue #72 |
 | SM-S926N 韩版 S24+ | S926NKS4EZK1 · 6.1.162（Nov 9） | fake | issue #60 |
@@ -143,7 +144,7 @@
 | SM-S9280 国行 / SM-S9210 国行 | DZK2 · 6.1.145-3254743 | fake（e1q 验证载荷） | issue #62；DZK2 载荷来自 mrlihx，e1q 实机验证 |
 | S928B/W/U1/U EZK1、S721B S24 FE | 见上表 | fake / umhpipe | 均改用 PR #75 的 `RMS_PHYS_SCAN` 修复后重建载荷 |
 
-> 11 月构建（EZK1/DZK2/S921B/S926B/S926N/F956N EZK1）的 UMH exec 会被内核静默丢弃（work 处理完成但无进程），因此这些目标使用 `fake` 通道（伪造 full-capability cred → worker 直接 late-load ksud）。App 侧 `samtimerMode` 按条目选择。
+> 11 月构建（EZK1/DZK2/S921B/S926B/S926N/F956N EZK1）的 UMH exec 会被内核静默丢弃（work 处理完成但无进程），因此这些目标使用 `fake` 通道（伪造 full-capability cred → worker 直接 late-load ksud）。12 月的 S921B EZL1 重编内核不再丢弃 UMH exec，沿用 EZK1 载荷即可走 `umhpipe`。App 侧 `samtimerMode` 按条目选择。
 
 ### 移植载荷（未经本 App 真机实测）
 
